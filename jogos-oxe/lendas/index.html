@@ -12,100 +12,45 @@ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
 try{console.log('%cPARE!','color:#B9432B;font:900 42px serif');console.log('%cEste site e seus jogos são protegidos por direitos autorais (Lei 9.610/98). Copiar, desofuscar ou recriar o código, inclusive com IA, não é autorizado. © Oxe, era assim? (@oxe_eraassim)','font:16px serif');}catch(e){}
 var s=document.createElement('style');s.textContent='body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}';document.head.appendChild(s);}})();</script>
 <script src="/oxe-zoom.js"></script>
-<script src="/oxe-menu.js" data-jogo="lendas" data-botaojogo="1" data-nome="Lendas do Oxe 3D" data-sub="Duelo do Nordeste: escolha sua lenda e brigue nas arenas do sertão, sozinho ou com um amigo." data-cor="#B9432B" data-chaves="oxe_lendas3d" data-botao="top:auto;bottom:calc(172px + env(safe-area-inset-bottom));left:calc(20px + env(safe-area-inset-left))"></script>
+<script src="/oxe-menu.js" data-jogo="lendas" data-botaojogo="1" data-nome="Lendas do Oxe" data-sub="Duelo do Nordeste: jogo de luta em pixel com o Tonho, a Zefinha e as lendas do sertão." data-cor="#B9432B" data-chaves="oxe_lendas2d,oxe_lendas3d" data-botao="top:calc(6px + env(safe-area-inset-top));bottom:auto;left:calc(6px + env(safe-area-inset-left))"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1B1714">
-<title>Lendas do Oxe 3D: Duelo do Nordeste · Oxe, era assim?</title>
-<meta name="description" content="Jogo de luta 3D com o Tonho, a Zefinha e as lendas do Nordeste. Versão de teste.">
-<link rel="stylesheet" href="../comum.css">
+<title>Lendas do Oxe: Duelo do Nordeste · Oxe, era assim?</title>
+<meta name="description" content="Jogo de luta em pixel com o Tonho, a Zefinha e as lendas do Nordeste. Versão de teste.">
 <style>
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:25;transition:opacity .25s}
-.lb-topo{position:fixed;left:0;right:0;top:0;z-index:26;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;font-family:"IBM Plex Serif",Georgia,serif;pointer-events:none}
-.lb-lado{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center}
-.lb-lado.dir{grid-template-columns:1fr auto}.lb-lado.dir .lb-ret{order:2}.lb-lado.dir .lb-info{order:1;align-items:flex-end}
-.lb-ret{width:clamp(40px,10vw,58px);height:clamp(40px,10vw,58px);border-radius:12px;border:3px solid #1B1714;background:#F7EFDF;box-shadow:3px 3px 0 #1B1714;object-fit:cover}
-.lb-info{display:flex;flex-direction:column;gap:4px;min-width:0}
-.lb-nome{color:#EFE4CF;font-weight:700;font-size:clamp(12px,3.2vw,17px);text-shadow:2px 2px 0 #1B1714;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.lb-vida{position:relative;width:100%;height:clamp(13px,2.8vw,20px);border:3px solid #1B1714;border-radius:8px;background:#3b2a20;overflow:hidden;box-shadow:3px 3px 0 #1B1714}
-.lb-vida i{position:absolute;top:0;bottom:0;left:0;transition:width .7s ease;background:#ffd43b}
-.lb-vida b{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(#ff6b6b,#c92a2a 60%,#9c1d1d)}
-.lb-lado.dir .lb-vida i,.lb-lado.dir .lb-vida b{left:auto;right:0}
-.lb-esp{position:relative;height:10px;width:75%;border:2px solid #1B1714;border-radius:5px;background:#3b2a20;overflow:hidden}
-.lb-esp b{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#E0A12F,#fff3b0)}
-.lb-lado.dir .lb-esp b{left:auto;right:0}
-.lb-esp.cheio{box-shadow:0 0 12px #ffd43b,0 0 2px #fff;animation:pisca .5s infinite alternate}
-@keyframes pisca{to{filter:brightness(1.5)}}
-.lb-pontos{display:flex;gap:5px}.lb-pontos span{width:11px;height:11px;border-radius:50%;border:2px solid #EFE4CF;background:rgba(27,23,20,.5)}.lb-pontos span.on{background:#E0A12F;border-color:#1B1714}
-.lb-meio{text-align:center;color:#EFE4CF;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto}
-.lb-tempo{font:700 clamp(28px,7vw,42px)/1 "IBM Plex Serif",serif;text-shadow:3px 3px 0 #1B1714;min-width:2ch}
-.lb-round{font-size:11px;letter-spacing:.12em;font-weight:700;text-shadow:1px 1px 0 #1B1714}
-.lb-mini{display:flex;gap:6px}.lb-mini button{width:40px;height:40px;border-radius:50%;border:2px solid #E0A12F;background:rgba(27,23,20,.8);color:#EFE4CF;font-size:14px;cursor:pointer;touch-action:manipulation}
-.lb-hits{position:fixed;top:30%;font:700 clamp(24px,6.5vw,44px)/1 "IBM Plex Serif",serif;color:#fff;-webkit-text-stroke:2px #1B1714;text-shadow:3px 3px 0 #B9432B;z-index:21;pointer-events:none;transition:opacity .35s,transform .15s;opacity:0;white-space:nowrap}
-.lb-hits small{display:block;font-size:.55em;color:#ffd43b;-webkit-text-stroke:1.5px #1B1714}
-.lb-hits.e{left:12px}.lb-hits.d{right:12px;text-align:right}
-#joy{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:142px;height:142px;border-radius:50%;background:rgba(27,23,20,.45);border:3px solid rgba(255,241,201,.6);z-index:30;touch-action:none}
-#joy i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:rgba(224,161,47,.9);border:3px solid #1B1714;pointer-events:none}
-#joy em{position:absolute;color:rgba(255,241,201,.75);font:700 13px serif;font-style:normal;pointer-events:none}
-.lb-bts{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:266px;height:202px;z-index:30;pointer-events:none}
-.lb-bts .ox-toque{position:absolute;pointer-events:auto;font-size:14px;line-height:1.05;text-align:center;border-radius:50%}
-.lb-bts .ox-toque.poder{background:rgba(29,54,86,.88);font-size:13px;line-height:1}.lb-bts .ox-toque.poder.recarga{opacity:.42;filter:grayscale(.7)}.lb-bts .ox-toque.esp{background:rgba(185,67,43,.75)}.lb-bts .ox-toque.esp.pronto{background:#E0A12F;color:#1B1714;box-shadow:0 0 16px #ffd43b}
-.lb-placa{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);z-index:42;background:#F7EFDF;border:5px solid #1B1714;box-shadow:10px 10px 0 #1B1714;padding:16px 26px;text-align:center;font-family:"IBM Plex Serif",serif;color:#1B1714;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none;max-width:86vw}
-.lb-placa.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
-.lb-placa h3{margin:0;font-size:clamp(34px,9vw,62px);line-height:1;color:#B9432B;letter-spacing:.02em}
-.lb-placa p{margin:8px 0 0;font-style:italic;font-size:clamp(14px,3.6vw,18px)}
-/* seleção */
-.sel{position:fixed;inset:0;z-index:50;display:flex;align-items:stretch;justify-content:center;background:rgba(27,23,20,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box}
-.sel-cx{background:#F7EFDF;border:4px solid #1B1714;border-radius:22px;box-shadow:8px 8px 0 #1B1714;width:min(980px,100%);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden;font-family:"IBM Plex Serif",Georgia,serif;color:#1B1714}
-.sel-rol{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 16px 10px}
-.sel h1{margin:0;font-size:clamp(24px,6vw,40px);line-height:1.05;text-align:center}.sel .sub{text-align:center;color:#B9432B;font-style:italic;margin:4px 0 10px}
-.sel h2{font-size:16px;margin:14px 0 6px;display:flex;align-items:center;gap:8px}.sel h2 small{font-weight:400;opacity:.7;font-size:12px}
-.sel-topo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-#prev{width:150px;height:150px;border-radius:18px;border:3px solid #1B1714;background:radial-gradient(#fff8e7,#e9d7b0);box-shadow:4px 4px 0 #1B1714}
-.sel-desc h3{margin:0;font-size:22px}.sel-desc p{margin:4px 0;font-size:14px;line-height:1.35}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.lut{border:3px solid #1B1714;border-radius:14px;background:#fff8e7;padding:4px 4px 6px;cursor:pointer;text-align:center;font:600 12px/1.15 "IBM Plex Serif",serif;color:#1B1714;touch-action:manipulation;position:relative}
-.lut img{width:100%;aspect-ratio:1;border-radius:9px;display:block;background:#efe0bf}
-.lut.on{background:#E0A12F;box-shadow:3px 3px 0 #1B1714}.lut.on2{background:#9ec5fe;box-shadow:3px 3px 0 #1B1714}
-.lut .tag{position:absolute;top:6px;left:6px;background:#1D3656;color:#fff;font-size:9px;border-radius:6px;padding:2px 5px}
-.ops{display:flex;flex-wrap:wrap;gap:8px}.ops .ox-op{flex:1 1 120px;padding:8px}
-.sel-pe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px;border-top:3px solid #1B1714;background:#efe2c4}
-.sel-pe .ox-bt{min-height:48px}
-.ajuda{font-size:12.5px;opacity:.75;text-align:center;margin:8px 0 0;line-height:1.4}
-@media (max-width:520px){#prev{width:110px;height:110px}.sel-desc h3{font-size:18px}.grade{grid-template-columns:repeat(4,1fr)}.lut{font-size:10.5px}}
-@media (max-width:400px){#joy{width:124px;height:124px}#joy i{width:52px;height:52px;margin:-26px}}
-@media (max-height:500px){.lb-bts{transform:scale(.85);transform-origin:right bottom}#joy{transform:scale(.85);transform-origin:left bottom}}
-/* toque 2026-11: tablet: joystick e botões maiores */
-@media (pointer:coarse) and (min-width:700px) and (min-height:700px){.lb-bts,#joy{zoom:1.35}}
-
-.lb-res{display:flex;align-items:center;gap:5px;margin-top:2px}.lb-lado.dir .lb-res{flex-direction:row-reverse}
-.lb-res img{width:26px;height:26px;border-radius:7px;border:2px solid #1B1714;background:#F7EFDF}.lb-res i{display:block;width:60px;height:7px;border:2px solid #1B1714;border-radius:4px;background:#3b2a20;overflow:hidden}.lb-res b{display:block;height:100%;background:#69db7c}.lb-res.morto img{filter:grayscale(1) brightness(.6)}
-.lb-balao{position:fixed;z-index:24;transform:translate(-50%,-100%);background:#F7EFDF;border:3px solid #1B1714;border-radius:14px;padding:4px 10px;font:700 14px "IBM Plex Serif",serif;color:#1B1714;white-space:nowrap;pointer-events:none;box-shadow:3px 3px 0 #1B1714}
-.lb-balao:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-6px;border:6px solid transparent;border-top-color:#1B1714}
-.lut .num{position:absolute;top:6px;right:6px;background:#B9432B;color:#fff;font-size:12px;font-weight:700;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;border:2px solid #1B1714}
-.ox-cartaz.como{max-width:min(760px,94vw);text-align:left}.como h1{text-align:center}.como h3{margin:12px 0 4px}.como table{width:100%;border-collapse:collapse;font-size:14px}.como td{padding:4px 6px;border-bottom:1px dashed rgba(27,23,20,.25)}.como td:last-child{text-align:right;font-weight:700}
-.como-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.como .mini{font-size:12.5px;opacity:.8;margin:6px 0 0}
-kbd{display:inline-block;min-width:22px;padding:1px 6px;border:2px solid #1B1714;border-bottom-width:4px;border-radius:6px;background:#fff8e7;font:700 12px "IBM Plex Serif",serif;text-align:center}
-.lb-treino{position:fixed;left:10px;top:calc(110px + env(safe-area-inset-top));z-index:22;background:rgba(247,239,223,.95);border:3px solid #1B1714;border-radius:14px;box-shadow:4px 4px 0 #1B1714;padding:8px 10px;font:600 12.5px/1.35 "IBM Plex Serif",serif;color:#1B1714;max-width:min(250px,60vw)}
-.lb-treino b{display:block;margin-bottom:4px;font-size:14px}.lb-treino div.ok{opacity:.6;text-decoration:line-through}.lb-treino button{margin-top:6px;border:2px solid #1B1714;border-radius:999px;background:#E0A12F;font:700 12px serif;padding:3px 10px;cursor:pointer}
-@media (max-width:640px){.lb-treino{top:auto;bottom:calc(230px + env(safe-area-inset-bottom));font-size:11px;padding:6px 8px}}
-@media (max-width:420px){.lb-bts{transform:scale(.86);transform-origin:right bottom}}
-@media (max-height:500px){.sel h1{font-size:22px}.sel .sub{margin:2px 0 4px}#prev{width:84px;height:84px}.sel-desc p{font-size:12.5px}.sel-rol{padding:8px 12px 6px}.sel-pe{padding:6px}.sel-pe .ox-bt{min-height:40px;padding:6px 14px}.grade{grid-template-columns:repeat(8,1fr)}}
-
-/* controle por gestos */
-body:not(.ox-pc) .cj-cel{order:-1}
-.lb-gestos{position:fixed;inset:0;z-index:24;touch-action:none;-webkit-user-select:none;user-select:none}
-.lb-anel{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(239,228,207,.55);background:rgba(27,23,20,.18);opacity:0;transition:opacity .12s;pointer-events:none}
-.lb-anel.on{opacity:1}.lb-anel i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(224,161,47,.85);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.lb-gesto-rot{position:fixed;transform:translate(-50%,-50%);font:700 18px "IBM Plex Serif",serif;color:#fff;-webkit-text-stroke:1.5px #1B1714;pointer-events:none;animation:lbRot .5s ease-out forwards;white-space:nowrap}
-@keyframes lbRot{from{opacity:1;transform:translate(-50%,-50%) scale(.8)}to{opacity:0;transform:translate(-50%,-120%) scale(1.15)}}
-.lb-dica{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;padding:0 12px;opacity:0;transition:opacity .4s;pointer-events:none}
-.lb-dica.on{opacity:1}.lb-dica div{background:rgba(27,23,20,.78);color:#EFE4CF;border-radius:12px;padding:8px 12px;font:13px/1.35 system-ui;max-width:46%}.lb-dica b{display:block;color:#E0A12F;font-size:14px;margin-bottom:2px}
-body.lb-modo-gestos .lb-bts .ox-toque:not(.troca){display:none}
-body.lb-modo-gestos .lb-bts .ox-toque.esp.pronto{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;position:fixed;left:auto!important;right:calc(10px + env(safe-area-inset-right));top:auto!important;bottom:calc(40vh - 48px);width:96px!important;height:96px!important;font-size:16px;animation:lbPulsa .8s infinite alternate}
-body.lb-modo-gestos .lb-bts .ox-toque.troca{position:fixed;left:calc(10px + env(safe-area-inset-left))!important;top:calc(145px + env(safe-area-inset-top))!important;right:auto!important;bottom:auto!important;width:52px!important;height:52px!important}
-@keyframes lbPulsa{from{transform:scale(1)}to{transform:scale(1.08)}}
+html,body{margin:0;height:100%;background:#120d10;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;font-family:"IBM Plex Serif",Georgia,serif}
+#tela{position:fixed;image-rendering:pixelated;image-rendering:crisp-edges;background:#1B1714;box-shadow:0 0 0 3px #1B1714,0 0 0 5px #E0A12F}
+#lz-toque{display:none}
+body.lz-toque #lz-toque{display:block}
+#lz-dir{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:138px;height:138px;border-radius:50%;background:rgba(27,23,20,.3);border:3px solid rgba(239,228,207,.45);z-index:30;touch-action:none}
+#lz-dir i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(224,161,47,.78);border:3px solid #1B1714;pointer-events:none}
+#lz-dir em{position:absolute;color:rgba(239,228,207,.8);font:700 12px system-ui;font-style:normal;pointer-events:none}
+#lz-bts{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:214px;height:176px;z-index:30;pointer-events:none}
+#lz-bts button{position:absolute;pointer-events:auto;width:68px;height:68px;border-radius:50%;border:3px solid #1B1714;color:#EFE4CF;font:700 12px/1.05 "IBM Plex Serif",Georgia,serif;box-shadow:0 4px 0 #1B1714;touch-action:none;padding:0;opacity:.72}
+#lz-bts button.on{transform:translateY(3px);box-shadow:0 1px 0 #1B1714;filter:brightness(1.25)}
+#lz-bts [data-b=p]{left:4px;top:60px;background:#B9432B}
+#lz-bts [data-b=k]{left:74px;top:104px;background:#1D3656}
+#lz-bts [data-b=s]{left:74px;top:26px;background:#E0A12F;color:#1B1714}
+#lz-bts [data-b=g]{left:144px;top:66px;background:#4a3a5c}
+#lz-bts [data-b=sup]{left:0;top:0;width:66px;height:34px;border-radius:17px;background:#3a2d22;font-size:11px;opacity:.35}
+#lz-bts [data-b=sup].cheio{opacity:1;background:#4dabf7;color:#1B1714;animation:lzp .5s infinite alternate}
+@keyframes lzp{to{filter:brightness(1.5);transform:scale(1.08)}}
+#lz-pausa{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:2px solid #E0A12F;background:rgba(27,23,20,.85);color:#EFE4CF;font:700 13px system-ui;z-index:31;display:none}
+body.lz-luta #lz-pausa{display:block}
+body:not(.lz-luta) #lz-dir,body:not(.lz-luta) #lz-bts{display:none}
+@media (max-height:430px){#lz-dir{width:118px;height:118px}#lz-dir i{width:50px;height:50px;margin:-25px}#lz-bts{transform:scale(.86);transform-origin:right bottom}}
+@media (pointer:coarse) and (min-width:700px) and (min-height:700px){#lz-dir,#lz-bts{zoom:1.4}}
+#lz-ajuda{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(18,13,16,.82);padding:12px;box-sizing:border-box}
+#lz-ajuda.on{display:flex}
+#lz-ajuda .cx{background:#F7EFDF;color:#1B1714;border:4px solid #1B1714;border-radius:18px;box-shadow:8px 8px 0 #1B1714;max-width:760px;width:100%;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 18px;box-sizing:border-box}
+#lz-ajuda h2{margin:0 0 4px;font-size:24px;text-align:center}#lz-ajuda h3{margin:14px 0 4px;font-size:16px;color:#B9432B}
+#lz-ajuda p{margin:4px 0;font-size:14.5px;line-height:1.4}
+#lz-ajuda table{width:100%;border-collapse:collapse;font-size:14px}#lz-ajuda td{padding:4px 6px;border-bottom:1px solid #d9c8a4;vertical-align:top}#lz-ajuda td:first-child{font-weight:700;white-space:nowrap}
+#lz-ajuda kbd{display:inline-block;min-width:20px;padding:0 5px;border:2px solid #1B1714;border-bottom-width:4px;border-radius:6px;background:#fff8e7;font:700 12px "IBM Plex Serif",serif;text-align:center}
+#lz-fecha{display:block;margin:14px auto 0;font:700 16px "IBM Plex Serif",serif;background:#E0A12F;color:#1B1714;border:3px solid #1B1714;border-radius:12px;padding:9px 26px;box-shadow:0 3px 0 #1B1714}
+.lz-2col{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -115,14 +60,63 @@ body.lb-modo-gestos .lb-bts .ox-toque.troca{position:fixed;left:calc(10px + env(
 <script src="/oxe-pwa.js" defer></script>
 </head>
 <body>
-<canvas id="gl"></canvas><div id="flash"></div>
-<script src="../vendor/three.min.js"></script>
-<script src="../comum.js"></script>
-<script src="../vendor/GLTFLoader.js"></script>
-<script src="../vendor/SkeletonUtils.js"></script>
-<script src="lutador3d.js"></script>
-<script src="/oxe-guia.js"></script>
-<script src="jogo.js?v=guia2"></script>
+<canvas id="tela"></canvas>
+<div id="lz-toque">
+  <div id="lz-dir"><i></i><em style="left:50%;top:5px;transform:translateX(-50%)">pula</em><em style="left:50%;bottom:5px;transform:translateX(-50%)">agacha</em></div>
+  <div id="lz-bts">
+    <button data-b="sup">SUPER</button>
+    <button data-b="p">SOCO</button>
+    <button data-b="s">PODER</button>
+    <button data-b="k">CHUTE</button>
+    <button data-b="g">DEFESA</button>
+  </div>
+  <button id="lz-pausa" aria-label="Pausa">II</button>
+</div>
+<div id="lz-ajuda"><div class="cx">
+  <h2>Golpes e como jogar</h2>
+  <p style="text-align:center">Ganha quem zerar a vida do outro em 2 rounds. Lenda é lenda: ninguém aqui é de verdade.</p>
+  <div class="lz-2col">
+    <div><h3>Básico</h3><table>
+      <tr><td>Andar</td><td>frente e trás</td></tr>
+      <tr><td>Pular</td><td>para cima (com frente ou trás, pula de lado)</td></tr>
+      <tr><td>Agachar</td><td>para baixo</td></tr>
+      <tr><td>Defender</td><td>segure DEFESA, ou ande para trás na hora do golpe</td></tr>
+      <tr><td>Rasteira</td><td>só se defende agachado</td></tr>
+      <tr><td>Golpe do pulo</td><td>só se defende em pé</td></tr>
+    </table></div>
+    <div><h3>Golpes</h3><table>
+      <tr><td>SOCO</td><td>soco rápido</td></tr>
+      <tr><td>frente + SOCO</td><td>soco forte (colado no rival: agarrão)</td></tr>
+      <tr><td>CHUTE</td><td>chute rápido</td></tr>
+      <tr><td>frente + CHUTE</td><td>chute alto e forte</td></tr>
+      <tr><td>baixo + SOCO</td><td>soco agachado</td></tr>
+      <tr><td>baixo + CHUTE</td><td>rasteira, derruba</td></tr>
+      <tr><td>no pulo</td><td>SOCO ou CHUTE</td></tr>
+    </table></div>
+    <div><h3>Poderes</h3><table>
+      <tr><td>PODER</td><td>lança o poder do lutador</td></tr>
+      <tr><td>frente + PODER</td><td>investida que derruba</td></tr>
+      <tr><td>baixo + PODER</td><td>subida: derruba quem vem pulando</td></tr>
+      <tr><td>SUPER</td><td>com a barra azul cheia</td></tr>
+    </table><p>Quem gosta de fliperama: ↓ ↘ → + SOCO também lança o poder, → ↓ ↘ + SOCO faz a subida e ↓ ↘ → + CHUTE faz a investida.</p></div>
+    <div><h3>Sequências</h3><table>
+      <tr><td>SOCO, SOCO, SOCO</td><td>dois rápidos e um forte</td></tr>
+      <tr><td>CHUTE, CHUTE</td><td>rápido e forte</td></tr>
+      <tr><td>golpe + PODER</td><td>acertou? emende o poder</td></tr>
+    </table></div>
+  </div>
+  <h3>Teclado</h3>
+  <p><b>1 jogador:</b> setas ou <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · soco <kbd>J</kbd> · chute <kbd>K</kbd> · poder <kbd>L</kbd> · defesa <kbd>Shift</kbd> ou <kbd>I</kbd> · super <kbd>Espaço</kbd> · pausa <kbd>P</kbd></p>
+  <p><b>2 jogadores:</b> jogador 1 em <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> com <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd>, defesa <kbd>R</kbd>, super <kbd>T</kbd>. Jogador 2 nas setas com <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>, defesa <kbd>I</kbd>, super <kbd>O</kbd>. Controle de videogame também funciona.</p>
+  <button id="lz-fecha">Entendi</button>
+</div></div>
+<script src="px.js?v=1"></script>
+<script src="arte.js?v=1"></script>
+<script src="gente.js?v=1"></script>
+<script src="cenas.js?v=1"></script>
+<script src="fx.js?v=1"></script>
+<script src="som.js?v=1"></script>
+<script src="luta.js?v=1"></script>
 <script src="/oxe-caderneta.js"></script>
 </body>
 </html>
