@@ -4,10 +4,10 @@
  * - VERSION muda sozinha a cada publicação (ferramentas/build_protegido.js), o que apaga o cache velho.
  */
 'use strict';
-const VERSION = 'pub-mxq8qi87';
+const VERSION = 'pub-mxq8yeu8';
 const PREFIXO = 'oxe-' + new URL('./', self.location.href).pathname.replace(/[^a-z0-9]+/gi, '-') ;
 const CACHE = PREFIXO + VERSION;
-const BASICO = ['./', './index.html', './manifest.webmanifest'];
+const BASICO = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(BASICO.map(function (u) { return fetch(new Request(u, { cache: 'reload' })).then(function (r) { if (r.ok) return c.put(u, r); }).catch(function () {}); })); }));

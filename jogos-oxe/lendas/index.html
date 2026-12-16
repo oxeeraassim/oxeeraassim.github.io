@@ -58,9 +58,22 @@ body:not(.lz-luta) #lz-dir,body:not(.lz-luta) #lz-bts{display:none}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/oxe-pwa.js" defer></script>
+<style>
+#lz-opcoes { position:fixed; top:calc(60px + 56.25vw + env(safe-area-inset-top)); bottom:calc(12px + env(safe-area-inset-bottom)); left:6%; right:6%; overflow-y:auto; touch-action:pan-y; z-index:20; }
+#lz-opcoes button, #lz-dupla button { display:block; width:100%; min-height:45px; margin:0 0 7px; font:800 14px system-ui; background:#1D3656; color:#fff4d9; border:2px solid #E0A12F; border-radius:11px; touch-action:manipulation; }
+#lz-opcoes button:active, #lz-opcoes button:focus-visible { background:#B9432B; }
+#lz-dupla { background:#F7EFDF; color:#1B1714; max-width:min(80vw,340px); border:3px solid #E0A12F; border-radius:14px; padding:18px; font:600 16px/1.45 system-ui; }
+#lz-dupla::backdrop { background:#120d15bb; }
+</style>
 </head>
 <body>
 <canvas id="tela"></canvas>
+<nav id="lz-opcoes" aria-label="Escolher modo" hidden></nav>
+<dialog id="lz-dupla" aria-label="Segundo jogador">
+  <strong>Dois jogadores</strong>
+  <p>Tonho e a turma precisam de dois comandos. Jogue pelo toque e peça ao segundo jogador para apertar J no teclado ou A no controle conectado.</p>
+  <button type="button">Voltar</button>
+</dialog>
 <div id="lz-toque">
   <div id="lz-dir"><i></i><em style="left:50%;top:5px;transform:translateX(-50%)">pula</em><em style="left:50%;bottom:5px;transform:translateX(-50%)">agacha</em></div>
   <div id="lz-bts">

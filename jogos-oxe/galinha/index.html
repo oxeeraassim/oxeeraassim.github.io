@@ -99,12 +99,20 @@ html,body{overscroll-behavior:none}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/oxe-pwa.js" defer></script>
+<style>
+@media (orientation: portrait) {
+  .ga-toast { top: var(--ga-toast-y, 40vh); width: min(74vw, 380px); }
+  .ga-toast div { white-space: normal; max-width: 100%; box-sizing: border-box;
+    text-align: center; overflow-wrap: anywhere; font-size: 13px; border-radius: 15px; }
+}
+</style>
 </head>
 <body class="ga">
 <canvas id="gl"></canvas>
 <script src="../vendor/three.min.js"></script>
 <script src="../comum.js"></script>
-<script src="jogo.js?v=3.2"></script>
+<script src="jogo.js?v=3.3"></script>
+<script src="/oxe-qualidade.js" defer></script>
 
 </body>
 </html>
