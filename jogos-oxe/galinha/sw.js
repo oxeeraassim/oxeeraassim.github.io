@@ -4,7 +4,7 @@
  * - VERSION muda sozinha a cada publicação (ferramentas/build_protegido.js), o que apaga o cache velho.
  */
 'use strict';
-const VERSION = 'pub-mxqruizr';
+const VERSION = 'pub-mxqwm5ao';
 const PREFIXO = 'oxe-' + new URL('./', self.location.href).pathname.replace(/[^a-z0-9]+/gi, '-') ;
 const CACHE = PREFIXO + VERSION;
 const BASICO = ['./', './index.html', './manifest.webmanifest'];
