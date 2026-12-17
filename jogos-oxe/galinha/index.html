@@ -100,6 +100,42 @@ html,body{overscroll-behavior:none}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/oxe-pwa.js" defer></script>
 <style>
+/* Painel compacto e botões em relevo. Mantém o centro livre para mirar. */
+.ga-esq,.ga-dir button,.ga-bt:not(.on):not(.esp):not(.pad){
+  border-color:#182a42;
+  background-image:linear-gradient(150deg,#ffffff78 5%,transparent 50%,#b4804326);
+  box-shadow:0 3px 0 #152337, inset 0 2px 1px #ffffffab;
+}
+.ga-esq{background-color:#fff2ddee;color:#192f46}
+.ga-boss{background:#10283ce8;border-radius:12px;padding:4px 9px 6px;box-sizing:border-box;border:1px solid #ffcf77;pointer-events:none}
+.ga-boss .ga-barra{height:10px}
+.ga2-mini{outline:2px solid #efba54;outline-offset:1px;border-radius:50%}
+@media (orientation:landscape) and (max-height:520px){
+  .ga-esq{width:min(28vw,200px);padding:4px 7px;border-width:2px}
+  .ga-nv b{font-size:15px}.ga-nv small{font-size:10px}
+  .ga-chips{font-size:10px;gap:3px}.ga-rot{font-size:9px}
+  .ga-dir{gap:4px;max-width:66vw;flex-wrap:wrap}
+  .ga-dir button{width:clamp(32px,6.5vw,40px);height:36px}
+  body .ga3-cor{top:calc(96px + env(safe-area-inset-top));font-size:13px}
+  .ga-toast{top:calc(112px + env(safe-area-inset-top));left:55%;max-width:42vw}
+  .ga-toast div{font-size:11px;padding:4px 8px;white-space:normal;text-align:center}
+  .ga-boss{width:42vw;left:53%;top:calc(51px + env(safe-area-inset-top));font-size:12px}
+  .ga-boss small{font-size:10px}
+  .ga2-mini{width:62px;height:62px;top:calc(125px + env(safe-area-inset-top))}
+  .ga2-obj{top:calc(126px + env(safe-area-inset-top));left:calc(85px + env(safe-area-inset-left));font-size:11px;max-width:25vw}
+}
+.ga2-obj{background:#112a42eb;color:#fff6de;border-left:3px solid #f2bb4c;box-sizing:border-box}
+@media (max-width:640px) and (orientation:portrait){
+  .ga-esq{width:45vw;padding:6px;border-width:2px}
+  .ga-nv b{font-size:16px}.ga-nv small{font-size:11px}.ga-chips{font-size:11px;gap:2px 6px}
+  .ga-dir{max-width:48vw;gap:4px}
+  .ga-dir button{border-width:2px;width:clamp(35px,10vw,42px)}
+  body .ga3-cor{top:calc(106px + env(safe-area-inset-top));font-size:14px}
+  .ga-boss{top:calc(145px + env(safe-area-inset-top));width:calc(100% - 32px);font-size:13px}
+  .ga-boss small{font-size:11px}
+  .ga2-mini{width:72px;height:72px;top:calc(216px + env(safe-area-inset-top))}
+  .ga2-obj{left:calc(96px + env(safe-area-inset-left));top:calc(218px + env(safe-area-inset-top));max-width:calc(100vw - 116px);font-size:12px}
+}
 @media (orientation: portrait) {
   .ga-toast { top: var(--ga-toast-y, 40vh); width: min(74vw, 380px); }
   .ga-toast div { white-space: normal; max-width: 100%; box-sizing: border-box;
