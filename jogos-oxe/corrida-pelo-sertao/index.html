@@ -65,6 +65,8 @@ var s=document.createElement('style');s.textContent='body{-webkit-user-select:no
 @media (max-height:500px){.pau-cheg{max-width:min(780px,94vw)!important;columns:2;column-gap:22px}.pau-cheg>*{break-inside:avoid}.pau-cheg .ox-linha{flex-wrap:wrap}.pau-estrelas{font-size:38px;margin:0}.pau-lista{font-size:14px;margin:2px 0}.ox-cartaz h1{font-size:28px;margin:4px 0}.pau-hud{top:calc(8px + env(safe-area-inset-top));width:min(420px,50vw)}.pau-tempo{font-size:24px;min-width:70px}.pau-info span{font-size:11px}.pau-reg{padding:5px 8px}.pau-t{width:44px;height:44px;font-size:15px}}
 /* 28/11: tablet: pedais e buzina maiores para o dedo */
 @media (pointer:coarse) and (min-width:700px) and (min-height:700px){.ox-toque{zoom:1.4}}
+/* Deixa livres o cronômetro, a meta e a régua de percurso durante a largada. */
+#oxAviso{top:44%;max-width:94vw;font-size:clamp(28px,min(8vw,11vh),62px);white-space:normal;text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
